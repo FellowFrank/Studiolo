@@ -13,22 +13,75 @@
 # you will see them accessed via {{ site.title }}, {{ site.email }}, and so on.
 # You can create any custom variable you would like, and they will be accessible
 # in the templates via {{ site.myvariable }}.
-title: Your awesome title
+title: Studiolo
 email: your-email@example.com
 description: >- # this means to ignore newlines until "baseurl:"
-  Write an awesome description for your new site here. You can edit this
-  line in _config.yml. It will appear in your document head meta (for
-  Google search results) and in your feed.xml site description.
+  A Studiolo for ...ssss
 baseurl: "/Studiolo" # the subpath of your site, e.g. /blog
-url: "https://fellowfrank.github.io/Studiolo" # the base hostname & protocol for your site, e.g. http://example.com
+url: "https://fellowfrank.github.io/" # the base hostname & protocol for your site, e.g. http://example.com
 #twitter_username: jekyllrb
 github_username:  fellowfrank
 
 # Build settings
 markdown: kramdown
-theme: minima
+remote_theme: mmistakes/minimal-mistakes
+#theme: mmistakes/minimal-mistakes
 plugins:
   - jekyll-feed
+  - jekyll-include-cache
+  - jekyll-remote-theme
+
+# -----------------------
+# MULTI-BLOG SETUP (Collections)
+# -----------------------
+collections:
+  literature:
+    output: true
+    permalink: /literature/:path/
+  philosophy:
+    output: true
+    permalink: /philosophy/:path/
+  projects:
+    output: true
+    permalink: /projects/:path/
+
+search: true
+search_full_content: true # Set to false if site gets too big
+search_provider: lunr # Runs entirely in the browser (fast)
+
+defaults:
+  # Default for standard posts
+  - scope:
+      path: ""
+      type: "posts"
+    values:
+      layout: single
+      author_profile: true
+  # Default for Coding Collection
+  - scope:
+      path: ""
+      type: "literature"
+    values:
+      layout: single
+      author_profile: true
+      sidebar:
+        nav: "literature" 
+  - scope:
+      path: ""
+      type: "projects"
+    values:
+      layout: single
+      author_profile: true
+      sidebar:
+        nav: "projects" 
+  - scope:
+      path: ""
+      type: "philosophy"
+    values:
+      layout: single
+      author_profile: true
+      sidebar:
+        nav: "philosophy"
 
 # Exclude from processing.
 # The following items will not be processed, by default. Create a custom list

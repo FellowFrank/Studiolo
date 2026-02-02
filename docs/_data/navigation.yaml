@@ -1,0 +1,19 @@
+# Top Main Navigation Bar
+main:
+  - title: "Home"
+    url: "/"
+  - title: "Philosophy Projects"
+    url: "/philosophy/"
+  - title: "Literature essays"
+    url: "/literature/"
+  - title: "Projects"
+    url: "/projects/"
+
+# Sidebar for the Coding Section
+#projects:
+#  - title: "Projects Topics"
+#    children:
+#      - title: "Projects"
+#        url: "/tags/essays/"
+#      - title: "Web Dev"
+#        url: "/tags/coding/"
